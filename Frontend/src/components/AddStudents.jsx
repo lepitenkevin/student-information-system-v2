@@ -92,118 +92,140 @@ const AddStudent = () => {
   };
 
   return (
-    <div className="card shadow p-4">
-      <h3 className="mb-4">Add New Student</h3>
-      {success && <div className="alert alert-success">{success}</div>}
-      <form onSubmit={handleSubmit} encType="multipart/form-data">
-        <div className="mb-3">
-          <label>Name</label>
-          <input
-            type="text"
-            name="name"
-            className={`form-control ${errors.name && 'is-invalid'}`}
-            value={form.name}
-            onChange={handleChange}
-          />
-          {errors.name && <div className="invalid-feedback">{errors.name}</div>}
-        </div>
+    <div className="container">
+      <div className="row g-4">
+        <div className="col-12 col-lg-8">
+          <div className="card shadow-sm">
+            <div className="card-body p-4">
+              <h3 className="mb-1">Add New Student</h3>
+              <div className="card-section-title mb-3">Basic Information</div>
+              {success && <div className="alert alert-success">{success}</div>}
+              <form onSubmit={handleSubmit} encType="multipart/form-data">
+                <div className="row g-3">
+                  <div className="col-12 col-md-6">
+                    <label className="form-label">Name</label>
+                    <input
+                      type="text"
+                      name="name"
+                      className={`form-control ${errors.name && 'is-invalid'}`}
+                      value={form.name}
+                      onChange={handleChange}
+                    />
+                    {errors.name && <div className="invalid-feedback">{errors.name}</div>}
+                  </div>
+                  <div className="col-12 col-md-6">
+                    <label className="form-label">Email</label>
+                    <input
+                      type="email"
+                      name="email"
+                      className={`form-control ${errors.email && 'is-invalid'}`}
+                      value={form.email}
+                      onChange={handleChange}
+                    />
+                    {errors.email && <div className="invalid-feedback">{errors.email}</div>}
+                  </div>
+                  <div className="col-12 col-sm-6 col-md-4">
+                    <label className="form-label">Age</label>
+                    <input
+                      type="number"
+                      name="age"
+                      className={`form-control ${errors.age && 'is-invalid'}`}
+                      value={form.age}
+                      onChange={handleChange}
+                    />
+                    {errors.age && <div className="invalid-feedback">{errors.age}</div>}
+                  </div>
+                  <div className="col-12 col-sm-6 col-md-4">
+                    <label className="form-label">Gender</label>
+                    <select
+                      name="gender"
+                      className={`form-select ${errors.gender && 'is-invalid'}`}
+                      value={form.gender}
+                      onChange={handleChange}
+                    >
+                      <option value="">-- Select Gender --</option>
+                      <option value="Male">Male</option>
+                      <option value="Female">Female</option>
+                    </select>
+                    {errors.gender && <div className="invalid-feedback">{errors.gender}</div>}
+                  </div>
+                </div>
 
-        <div className="mb-3">
-          <label>Email</label>
-          <input
-            type="email"
-            name="email"
-            className={`form-control ${errors.email && 'is-invalid'}`}
-            value={form.email}
-            onChange={handleChange}
-          />
-          {errors.email && <div className="invalid-feedback">{errors.email}</div>}
-        </div>
+                <div className="mt-4">
+                  <div className="card-section-title mb-2">Profile Picture</div>
+                  <div className="mb-2 d-flex flex-wrap gap-3 align-items-center">
+                    <div className="form-check">
+                      <input
+                        className="form-check-input"
+                        type="radio"
+                        name="uploadMethod"
+                        id="uploadFile"
+                        value="file"
+                        checked={uploadMethod === 'file'}
+                        onChange={() => setUploadMethod('file')}
+                      />
+                      <label className="form-check-label" htmlFor="uploadFile">Upload File</label>
+                    </div>
+                    <div className="form-check">
+                      <input
+                        className="form-check-input"
+                        type="radio"
+                        name="uploadMethod"
+                        id="uploadCamera"
+                        value="camera"
+                        checked={uploadMethod === 'camera'}
+                        onChange={() => setUploadMethod('camera')}
+                      />
+                      <label className="form-check-label" htmlFor="uploadCamera">Use Camera</label>
+                    </div>
+                  </div>
 
-        <div className="mb-3">
-          <label>Age</label>
-          <input
-            type="number"
-            name="age"
-            className={`form-control ${errors.age && 'is-invalid'}`}
-            value={form.age}
-            onChange={handleChange}
-          />
-          {errors.age && <div className="invalid-feedback">{errors.age}</div>}
-        </div>
+                  {uploadMethod === 'file' && (
+                    <input
+                      type="file"
+                      name="profilePic"
+                      accept="image/*"
+                      className="form-control"
+                      onChange={handleFileChange}
+                    />
+                  )}
 
-        <div className="mb-3">
-          <label>Gender</label>
-          <select
-            name="gender"
-            className={`form-control ${errors.gender && 'is-invalid'}`}
-            value={form.gender}
-            onChange={handleChange}
-          >
-            <option value="">-- Select Gender --</option>
-            <option value="Male">Male</option>
-            <option value="Female">Female</option>
-          </select>
-          {errors.gender && <div className="invalid-feedback">{errors.gender}</div>}
-        </div>
+                  {uploadMethod === 'camera' && (
+                    <div>
+                      <Webcam
+                        audio={false}
+                        ref={webcamRef}
+                        screenshotFormat="image/png"
+                        width={280}
+                        videoConstraints={{ width: 280, facingMode: 'user' }}
+                      />
+                      <button type="button" className="btn btn-secondary mt-2" onClick={handleCapture}>
+                        Capture
+                      </button>
+                    </div>
+                  )}
+                </div>
 
-        <div className="mb-3">
-          <label>Profile Picture</label>
-          <div className="mb-2">
-            <div className="form-check form-check-inline">
-              <input
-                className="form-check-input"
-                type="radio"
-                name="uploadMethod"
-                id="uploadFile"
-                value="file"
-                checked={uploadMethod === 'file'}
-                onChange={() => setUploadMethod('file')}
-              />
-              <label className="form-check-label" htmlFor="uploadFile">Upload File</label>
-            </div>
-            <div className="form-check form-check-inline">
-              <input
-                className="form-check-input"
-                type="radio"
-                name="uploadMethod"
-                id="uploadCamera"
-                value="camera"
-                checked={uploadMethod === 'camera'}
-                onChange={() => setUploadMethod('camera')}
-              />
-              <label className="form-check-label" htmlFor="uploadCamera">Use Camera</label>
+                <div className="mt-4 d-grid d-sm-flex gap-2">
+                  <button type="submit" className="btn btn-primary">Add Student</button>
+                </div>
+              </form>
             </div>
           </div>
-
-          {uploadMethod === 'file' && (
-            <input
-              type="file"
-              name="profilePic"
-              accept="image/*"
-              className="form-control"
-              onChange={handleFileChange}
-            />
-          )}
-
-          {uploadMethod === 'camera' && (
-            <div>
-              <Webcam
-                audio={false}
-                ref={webcamRef}
-                screenshotFormat="image/png"
-                width={250}
-                videoConstraints={{ width: 250, facingMode: 'user' }}
-              />
-              <button type="button" className="btn btn-secondary mt-2" onClick={handleCapture}>
-                Capture
-              </button>
-            </div>
-          )}
         </div>
-
-        <button type="submit" className="btn btn-primary">Add Student</button>
-      </form>
+        <div className="col-12 col-lg-4">
+          <div className="card h-100 shadow-sm">
+            <div className="card-body p-4">
+              <h5 className="mb-3">Tips</h5>
+              <ul className="mb-0 small text-muted">
+                <li>Use a valid school email.</li>
+                <li>Profile pictures help identify students quickly.</li>
+                <li>You can switch between file upload and camera.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };

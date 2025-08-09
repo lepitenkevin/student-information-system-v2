@@ -105,116 +105,139 @@ const EditStudent = () => {
   return (
     <div className="container mt-4">
       <Link to={`/students/${id}`} className="btn btn-secondary mb-3">← Back</Link>
-      <div className="card">
-        <div className="card-header">
-          <h4>Edit Student</h4>
-        </div>
-        <div className="card-body">
-          <form onSubmit={handleSubmit} encType="multipart/form-data">
-            {success && <div className="alert alert-success">{success}</div>}
-
-            <div className="mb-3">
-              <label>Name</label>
-              <input type="text" className={`form-control ${errors.name && 'is-invalid'}`} name="name" value={form.name} onChange={handleChange} />
-              {errors.name && <div className="invalid-feedback">{errors.name}</div>}
+      <div className="row g-4">
+        <div className="col-12 col-lg-8">
+          <div className="card shadow-sm">
+            <div className="card-header">
+              <h4 className="mb-0">Edit Student</h4>
             </div>
+            <div className="card-body">
+              <form onSubmit={handleSubmit} encType="multipart/form-data">
+                {success && <div className="alert alert-success">{success}</div>}
 
-            <div className="mb-3">
-              <label>Email</label>
-              <input type="email" className={`form-control ${errors.email && 'is-invalid'}`} name="email" value={form.email} onChange={handleChange} />
-              {errors.email && <div className="invalid-feedback">{errors.email}</div>}
-            </div>
-
-            <div className="mb-3">
-              <label>Age</label>
-              <input type="number" className={`form-control ${errors.age && 'is-invalid'}`} name="age" value={form.age} onChange={handleChange} />
-              {errors.age && <div className="invalid-feedback">{errors.age}</div>}
-            </div>
-
-            <div className="mb-3">
-              <label>Gender</label>
-              <select className={`form-select ${errors.gender && 'is-invalid'}`} name="gender" value={form.gender} onChange={handleChange}>
-                <option value="">-- Select Gender --</option>
-                <option value="Male">Male</option>
-                <option value="Female">Female</option>
-              </select>
-              {errors.gender && <div className="invalid-feedback">{errors.gender}</div>}
-            </div>
-
-            <div className="mb-3">
-              <label>Profile Picture</label>
-              <div className="mb-2">
-                <div className="form-check form-check-inline">
-                  <input
-                    className="form-check-input"
-                    type="radio"
-                    id="uploadFile"
-                    name="uploadMethod"
-                    value="file"
-                    checked={uploadMethod === 'file'}
-                    onChange={() => setUploadMethod('file')}
-                  />
-                  <label className="form-check-label" htmlFor="uploadFile">Upload File</label>
-                </div>
-                <div className="form-check form-check-inline">
-                  <input
-                    className="form-check-input"
-                    type="radio"
-                    id="useCamera"
-                    name="uploadMethod"
-                    value="camera"
-                    checked={uploadMethod === 'camera'}
-                    onChange={() => setUploadMethod('camera')}
-                  />
-                  <label className="form-check-label" htmlFor="useCamera">Use Camera</label>
-                </div>
-              </div>
-
-              {uploadMethod === 'file' && (
-                <input
-                  type="file"
-                  accept="image/*"
-                  className="form-control"
-                  onChange={handleFileChange}
-                />
-              )}
-
-              {uploadMethod === 'camera' && (
-                <div>
-                  <Webcam
-                    audio={false}
-                    ref={webcamRef}
-                    screenshotFormat="image/png"
-                    width={250}
-                    videoConstraints={{ width: 250, facingMode: 'user' }}
-                  />
-                  <div className="mt-2">
-                    <button type="button" className="btn btn-secondary me-2" onClick={handleCapture}>
-                      Capture
-                    </button>
-                    <button
-                      type="button"
-                      className="btn btn-outline-danger"
-                      onClick={() => {
-                        setNewImage(null);
-                        setPreview(null);
-                      }}
-                    >
-                      Retake
-                    </button>
+                <div className="row g-3">
+                  <div className="col-12 col-md-6">
+                    <label className="form-label">Name</label>
+                    <input type="text" className={`form-control ${errors.name && 'is-invalid'}`} name="name" value={form.name} onChange={handleChange} />
+                    {errors.name && <div className="invalid-feedback">{errors.name}</div>}
+                  </div>
+                  <div className="col-12 col-md-6">
+                    <label className="form-label">Email</label>
+                    <input type="email" className={`form-control ${errors.email && 'is-invalid'}`} name="email" value={form.email} onChange={handleChange} />
+                    {errors.email && <div className="invalid-feedback">{errors.email}</div>}
+                  </div>
+                  <div className="col-12 col-sm-6 col-md-4">
+                    <label className="form-label">Age</label>
+                    <input type="number" className={`form-control ${errors.age && 'is-invalid'}`} name="age" value={form.age} onChange={handleChange} />
+                    {errors.age && <div className="invalid-feedback">{errors.age}</div>}
+                  </div>
+                  <div className="col-12 col-sm-6 col-md-4">
+                    <label className="form-label">Gender</label>
+                    <select className={`form-select ${errors.gender && 'is-invalid'}`} name="gender" value={form.gender} onChange={handleChange}>
+                      <option value="">-- Select Gender --</option>
+                      <option value="Male">Male</option>
+                      <option value="Female">Female</option>
+                    </select>
+                    {errors.gender && <div className="invalid-feedback">{errors.gender}</div>}
                   </div>
                 </div>
-              )}
 
-              {preview && (
-                <div className="mt-3">
-                  <img src={preview} alt="Preview" width={150} />
+                <div className="mt-4">
+                  <label className="form-label">Profile Picture</label>
+                  <div className="mb-2 d-flex flex-wrap gap-3 align-items-center">
+                    <div className="form-check">
+                      <input
+                        className="form-check-input"
+                        type="radio"
+                        id="uploadFile"
+                        name="uploadMethod"
+                        value="file"
+                        checked={uploadMethod === 'file'}
+                        onChange={() => setUploadMethod('file')}
+                      />
+                      <label className="form-check-label" htmlFor="uploadFile">Upload File</label>
+                    </div>
+                    <div className="form-check">
+                      <input
+                        className="form-check-input"
+                        type="radio"
+                        id="useCamera"
+                        name="uploadMethod"
+                        value="camera"
+                        checked={uploadMethod === 'camera'}
+                        onChange={() => setUploadMethod('camera')}
+                      />
+                      <label className="form-check-label" htmlFor="useCamera">Use Camera</label>
+                    </div>
+                  </div>
+
+                  {uploadMethod === 'file' && (
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="form-control"
+                      onChange={handleFileChange}
+                    />
+                  )}
+
+                  {uploadMethod === 'camera' && (
+                    <div>
+                      <Webcam
+                        audio={false}
+                        ref={webcamRef}
+                        screenshotFormat="image/png"
+                        width={280}
+                        videoConstraints={{ width: 280, facingMode: 'user' }}
+                      />
+                      <div className="mt-2 d-grid d-sm-flex gap-2">
+                        <button type="button" className="btn btn-secondary" onClick={handleCapture}>
+                          Capture
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-outline-danger"
+                          onClick={() => {
+                            setNewImage(null);
+                            setPreview(null);
+                          }}
+                        >
+                          Retake
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  {preview && (
+                    <div className="mt-3">
+                      <img src={preview} alt="Preview" width={150} className="img-thumbnail" />
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
 
-            <button type="submit" className="btn btn-primary">Update</button>
-          </form>
+                <div className="mt-4 d-grid d-sm-flex gap-2">
+                  <button type="submit" className="btn btn-primary">Update</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div className="col-12 col-lg-4">
+          <div className="card h-100 shadow-sm">
+            <div className="card-body p-4">
+              <h5 className="mb-3">Preview</h5>
+              <div className="d-flex align-items-center">
+                {preview ? (
+                  <img src={preview} alt="Preview" className="avatar avatar-lg me-3" />
+                ) : (
+                  <div className="avatar avatar-lg me-3">{(form.name || '?').slice(0,2).toUpperCase()}</div>
+                )}
+                <div>
+                  <div className="fw-semibold">{form.name || 'Student Name'}</div>
+                  <div className="small text-muted">{form.email || 'email@example.com'}</div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

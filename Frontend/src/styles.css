@@ -1,0 +1,67 @@
+/* Global UI enhancements for responsiveness and polish */
+
+/* Table improvements */
+.table thead th {
+  vertical-align: middle;
+}
+
+.table-sticky-header thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+/* Avatar helpers */
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 600;
+  color: #fff;
+  background: #6c757d;
+  object-fit: cover;
+}
+
+.avatar-lg {
+  width: 120px;
+  height: 120px;
+  font-size: 1.75rem;
+}
+
+.truncate {
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Form and layout spacing */
+.card-section-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #6c757d;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+
+.input-help {
+  font-size: 0.85rem;
+  color: #6c757d;
+}
+
+/* Responsive helpers */
+@media (max-width: 576px) {
+  .actions-stack > * {
+    display: block;
+    width: 100%;
+    margin-bottom: .5rem;
+  }
+  .actions-stack > *:last-child {
+    margin-bottom: 0;
+  }
+}
+
+

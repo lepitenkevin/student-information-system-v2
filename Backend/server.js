@@ -1,5 +1,5 @@
 //THIS IS THE MORE ADVANCE Query
-/*const express = require('express');
+const express = require('express');
 const cors = require('cors');
 const path = require('path');
 const studentRoutes = require('./routes/studentRoutes');
@@ -23,8 +23,8 @@ const PORT = process.env.PORT || 8081;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
+/*
 
-*/
 
 //This is a basic query in one file no need for controllers, middleware, routes
 const express = require('express');
@@ -175,3 +175,4 @@ app.get('/students/search', async (req, res) => {
 app.listen(8081, () => {
   console.log("Server running on port 8081");
 });
+*/
